@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using System.Text.Json.Serialization;
 
 namespace GerenciadorFrota.Models;
 
@@ -20,7 +21,10 @@ public class Veiculo
     public decimal ValorVenal { get; private set; }
 
     // Propriedades calculadas (não armazenam valor).
+    [JsonIgnore]
     public int Idade => Math.Max(0, DateTime.Now.Year - Ano);
+
+    [JsonIgnore]
     public bool IsentoIpva => Idade >= IdadeIsencaoIpva;
 
     public Veiculo(string modelo, string placa, int ano, decimal valorVenal)

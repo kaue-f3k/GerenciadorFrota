@@ -17,7 +17,7 @@ public class Menu
 
     // ================= LOOP PRINCIPAL =================
 
-    public void Executar()
+        public void Executar()
     {
         bool continuar = true;
 
@@ -26,26 +26,33 @@ public class Menu
             ExibirMenuPrincipal();
             string? opcao = Console.ReadLine();
 
-            switch (opcao?.Trim())
+            try
             {
-                case "1": Cadastrar(); break;
-                case "2": Listar(); break;
-                case "3": Buscar(); break;
-                case "4": Detalhes(); break;
-                case "5": Remover(); break;
-                case "6": Relatorio(); break;
-                case "0": continuar = false; break;
-                default:
-                    MostrarErro("Opção inválida. Digite um número de 0 a 6.");
-                    Pausar();
-                    break;
+                switch (opcao?.Trim())
+                {
+                    case "1": Cadastrar(); break;
+                    case "2": Listar(); break;
+                    case "3": Buscar(); break;
+                    case "4": Detalhes(); break;
+                    case "5": Remover(); break;
+                    case "6": Relatorio(); break;
+                    case "0": continuar = false; break;
+                    default:
+                        MostrarErro("Opção inválida. Digite um número de 0 a 6.");
+                        Pausar();
+                        break;
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MostrarErro($"Erro ao salvar os dados em arquivo: {ex.Message}");
+                Pausar();
             }
         }
 
         Console.Clear();
         MostrarInfo("Até logo!");
     }
-
     private void ExibirMenuPrincipal()
     {
         Console.Clear();

@@ -1,11 +1,19 @@
 using GerenciadorFrota.Models;
+using GerenciadorFrota.Utils;
 
 namespace GerenciadorFrota.Services;
 
 public class Frota
 {
-    // A lista fica PRIVADA: ninguém de fora mexe nela diretamente.
-    private readonly List<Veiculo> _veiculos = new();
+    private readonly List<Veiculo> _veiculos;
+    private readonly Persistencia _persistencia;
+
+    // A Frota RECEBE a persistência e já carrega os dados salvos.
+    public Frota(Persistencia persistencia)
+    {
+        _persistencia = persistencia;
+        _veiculos = _persistencia.Carregar();
+    }
 
     // Quem está de fora só consegue LER a lista (não adiciona nem remove).
     public IReadOnlyList<Veiculo> Veiculos => _veiculos;
@@ -18,7 +26,7 @@ public class Frota
     public int QuantidadeIsentos => _veiculos.Count(v => v.IsentoIpva);
     public Veiculo? VeiculoMaisAntigo => _veiculos.OrderBy(v => v.Ano).FirstOrDefault();
 
-    // ----- Operações -----
+    // ----- Operações (salvam automaticamente) -----
     public void Cadastrar(Veiculo veiculo)
     {
         if (veiculo == null)
@@ -29,6 +37,7 @@ public class Frota
                 $"Já existe um veículo cadastrado com a placa {veiculo.Placa}.");
 
         _veiculos.Add(veiculo);
+        _persistencia.Salvar(_veiculos);
     }
 
     public bool Remover(string placa)
@@ -39,6 +48,7 @@ public class Frota
             return false;
 
         _veiculos.Remove(veiculo);
+        _persistencia.Salvar(_veiculos);
         return true;
     }
 
