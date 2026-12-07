@@ -186,5 +186,5 @@ Repositório: https://github.com/SEU-USUARIO/GerenciadorFrota
 
 ## Autor
 
-**Kauê Ferreira Rodrigues**, 2º ano B-Sistemas.
+**Kauê Ferreira Rodrigues**, 2º anno B-Sistemas.
     
